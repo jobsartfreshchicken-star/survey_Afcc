@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Visitor Satisfaction Survey — Art Fresh Chicken Corp.</title>
+<meta name="description" content="Digital visitor and compliance survey for Art Fresh Chicken Corp.">
+<meta name="theme-color" content="#0D1B45">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="Assets/AFCC.png">
+<link rel="apple-touch-icon" href="Assets/AFCC.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand-block">
+      <div class="brand-mark"><img src="Assets/AFCC.png" alt="Art Fresh Chicken Corp. logo"></div>
+      <div class="brand-text">
+        <h1>Art Fresh Chicken Corp.</h1>
+        <p>Brgy. San Bartolome, San Pablo City, Laguna · (02) 872-40488</p>
+      </div>
+    </div>
+    <div class="masthead-right">
+      <div class="nav-tabs">
+        <button type="button" id="tabSurvey" class="active">
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          New Visit
+        </button>
+        <button type="button" id="tabAdmin">
+          <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="13" y="3" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
+          Admin Dashboard
+        </button>
+      </div>
+      <div class="score-badge" id="surveyScoreBadge">
+        <span class="label">Compliance score</span>
+        <div class="value" id="scoreValue">—</div>
+        <div class="score-track"><div class="score-fill" id="scoreFill"></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ======================= VISITOR SURVEY VIEW ======================= -->
+  <div id="view-survey">
+    <div class="doc-title">
+      <span class="eyebrow">Facility Entry &amp; Compliance Record</span>
+      <h2>Visitor Satisfaction Survey</h2>
+    </div>
+
+    <form id="auditForm">
+
+      <section class="card">
+        <div class="card-head"><span class="num">1</span><h3>Visit Identification</h3></div>
+        <div class="card-body">
+          <div class="field-grid">
+            <div class="field">
+              <label for="organization">Organization</label>
+              <input type="text" id="organization" required>
+            </div>
+            <div class="field">
+              <label for="location">Area Visited</label>
+              <input type="text" id="location" required>
+            </div>
+            <div class="field">
+              <label for="visitDate">Date of Visit</label>
+              <input type="date" id="visitDate" required>
+            </div>
+            <div class="field">
+              <label>Type of Visit</label>
+              <div class="choice-row" id="typeOfVisit">
+                <label><input type="radio" name="typeOfVisit" value="GMP Audit">GMP Audit</label>
+                <label><input type="radio" name="typeOfVisit" value="Regulatory Inspection">Regulatory Inspection</label>
+                <label><input type="radio" name="typeOfVisit" value="Customer Visit">Customer Visit</label>
+                <label><input type="radio" name="typeOfVisit" value="Supplier / Other">Supplier / Other</label>
+              </div>
+              <input type="text" class="other-inline" id="typeOfVisitOther" placeholder="Specify if Other" style="margin-top:6px;">
+            </div>
+            <div class="field full">
+              <label>Visitor Role</label>
+              <div class="choice-row" id="visitorRole">
+                <label><input type="radio" name="visitorRole" value="Auditor / Inspector">Auditor / Inspector</label>
+                <label><input type="radio" name="visitorRole" value="Customer">Customer</label>
+                <label><input type="radio" name="visitorRole" value="Other">Other</label>
+              </div>
+              <input type="text" class="other-inline" id="visitorRoleOther" placeholder="Specify if Other" style="margin-top:6px;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">2</span><h3>Entry Control &amp; Visitor Management</h3></div>
+        <div class="card-body">
+          <table class="req-table" data-group="entry">
+            <thead><tr><th>Requirement</th><th>Fully<br>Compliant</th><th>Compliant</th><th>Needs<br>Improvement</th><th>Non-<br>Compliant</th></tr></thead>
+            <tbody id="tbl-entry"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">3</span><h3>Hygiene, PRPs &amp; Biosecurity</h3></div>
+        <div class="card-body">
+          <table class="req-table" data-group="hygiene">
+            <thead><tr><th>Requirement</th><th>Fully<br>Compliant</th><th>Compliant</th><th>Needs<br>Improvement</th><th>Non-<br>Compliant</th></tr></thead>
+            <tbody id="tbl-hygiene"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">4</span><h3>Safety &amp; GMP Compliance</h3></div>
+        <div class="card-body">
+          <table class="req-table" data-group="safety">
+            <thead><tr><th>Requirement</th><th>Fully<br>Compliant</th><th>Compliant</th><th>Needs<br>Improvement</th><th>Non-<br>Compliant</th></tr></thead>
+            <tbody id="tbl-safety"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">5</span><h3>Operational Control &amp; Conduct</h3></div>
+        <div class="card-body">
+          <table class="req-table" data-group="operational">
+            <thead><tr><th>Requirement</th><th>Yes</th><th>No</th><th>N/A</th></tr></thead>
+            <tbody id="tbl-operational"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">6</span><h3>Staff Competence &amp; Communication</h3></div>
+        <div class="card-body">
+          <table class="req-table" data-group="staffCompetence">
+            <thead><tr><th>Area</th><th>Excellent</th><th>Good</th><th>Fair</th><th>Poor</th></tr></thead>
+            <tbody id="tbl-staffCompetence"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">7</span><h3>Overall Evaluation</h3></div>
+        <div class="card-body">
+          <div class="field-grid">
+            <div class="field full">
+              <label>Overall compliance with GMP requirements</label>
+              <div class="choice-row">
+                <label><input type="radio" name="overallGmpCompliance" value="Excellent">Excellent</label>
+                <label><input type="radio" name="overallGmpCompliance" value="Good">Good</label>
+                <label><input type="radio" name="overallGmpCompliance" value="Fair">Fair</label>
+                <label><input type="radio" name="overallGmpCompliance" value="Poor">Poor</label>
+              </div>
+            </div>
+            <div class="field full">
+              <label>Visit objectives achieved</label>
+              <div class="choice-row">
+                <label><input type="radio" name="objectivesAchieved" value="Yes">Yes</label>
+                <label><input type="radio" name="objectivesAchieved" value="Partially">Partially</label>
+                <label><input type="radio" name="objectivesAchieved" value="No">No</label>
+              </div>
+            </div>
+            <div class="field full">
+              <label>Level of confidence in food safety controls</label>
+              <div class="choice-row">
+                <label><input type="radio" name="confidenceLevel" value="High">High</label>
+                <label><input type="radio" name="confidenceLevel" value="Moderate">Moderate</label>
+                <label><input type="radio" name="confidenceLevel" value="Low">Low</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">8</span><h3>Nonconformities / Opportunities for Improvement</h3></div>
+        <div class="card-body">
+          <div class="field full">
+            <label for="ncNotes">Observations / NCs / OFIs</label>
+            <textarea id="ncNotes" placeholder="Note any nonconformities or opportunities for improvement..."></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><span class="num">9</span><h3>Visitor Acknowledgment</h3></div>
+        <div class="card-body">
+          <p style="font-size:13.5px; color:var(--ink-soft); margin:0 0 14px;">I confirm that the above responses reflect my visit experience.</p>
+          <div class="field-grid">
+            <div class="field">
+              <label for="visitorName">Visitor Name &amp; Signature</label>
+              <input type="text" id="visitorName" placeholder="Type full name to sign">
+            </div>
+            <div class="field">
+              <label for="ackDate">Date</label>
+              <input type="date" id="ackDate">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="actions">
+        <span class="status-msg" id="statusMsg"></span>
+        <button type="button" class="btn-ghost" id="resetBtn">Clear form</button>
+        <button type="submit" class="btn-primary">Save visit record</button>
+      </div>
+    </form>
+
+    <div class="foot-link">
+      Looking for past visit records? <button type="button" id="goAdminLink">Open the Admin Dashboard →</button>
+    </div>
+  </div>
+
+  <!-- ======================= ADMIN DASHBOARD VIEW ======================= -->
+  <div id="view-admin" hidden>
+
+    <!-- ---- Auth gate: sign up / log in / forgot password ---- -->
+    <div id="admin-gate">
+      <div class="doc-title">
+        <span class="eyebrow">Internal Use Only</span>
+        <h2>Admin Access</h2>
+      </div>
+
+      <!-- Create admin account (first run only) -->
+      <div class="auth-card" id="panel-signup" hidden>
+        <h3>Create Admin Account</h3>
+        <p class="auth-note">No admin account exists on this device yet. Set one up to protect the dashboard. This login is stored only on this computer — there is no server, so keep the username and password somewhere safe.</p>
+        <form id="signupForm">
+          <div class="field"><label for="suUsername">Username</label><input type="text" id="suUsername" autocomplete="username" required></div>
+          <div class="field"><label for="suPassword">Password</label><input type="password" id="suPassword" autocomplete="new-password" required minlength="6"></div>
+          <div class="field"><label for="suPassword2">Confirm Password</label><input type="password" id="suPassword2" autocomplete="new-password" required minlength="6"></div>
+          <div class="field"><label for="suQuestion">Security Question</label>
+            <select id="suQuestion">
+              <option>What is the name of your first pet?</option>
+              <option>What city were you born in?</option>
+              <option>What is your mother's maiden name?</option>
+              <option>What was the name of your first employer?</option>
+              <option>Custom question...</option>
+            </select>
+          </div>
+          <div class="field" id="suCustomQWrap" hidden><label for="suCustomQ">Custom Question</label><input type="text" id="suCustomQ"></div>
+          <div class="field"><label for="suAnswer">Answer (used to reset your password later)</label><input type="text" id="suAnswer" required></div>
+          <div class="auth-error" id="signupError"></div>
+          <button type="submit" class="btn-primary" style="width:100%;">Create Account &amp; Continue</button>
+        </form>
+        <div class="auth-links">
+          <button type="button" id="goLoginFromSignup">Already have an account? Log in</button>
+          <button type="button" id="goForgotFromSignup">Forgot password?</button>
+        </div>
+      </div>
+
+      <!-- Log in -->
+      <div class="auth-card auth-card--pill" id="panel-login" hidden>
+        <h3>Admin Login</h3>
+        <form id="loginForm">
+          <div class="field">
+            <label for="liUsername" class="sr-only">Username or Gmail</label>
+            <input type="text" id="liUsername" autocomplete="username" placeholder="Username or Gmail" required>
+          </div>
+          <div class="field">
+            <label for="liPassword" class="sr-only">Password</label>
+            <input type="password" id="liPassword" autocomplete="current-password" placeholder="Password" required>
+          </div>
+          <div class="auth-error" id="loginError"></div>
+          <button type="submit" class="btn-primary btn-pill" style="width:100%;">Log In</button>
+        </form>
+        <div class="auth-links auth-links--centered">
+          <button type="button" id="goForgotLink">Forgot password?</button>
+        </div>
+        <button type="button" id="goSignupFromLogin" class="btn-pill-outline">Create new account</button>
+      </div>
+
+      <!-- Forgot password -->
+      <div class="auth-card" id="panel-forgot" hidden>
+        <h3>Reset Password</h3>
+        <p class="auth-note">Answer your security question to set a new password.</p>
+        <form id="forgotStep1Form">
+          <div class="field"><label for="fpUsername">Username</label><input type="text" id="fpUsername" required></div>
+          <div class="auth-error" id="forgotStep1Error"></div>
+          <button type="submit" class="btn-ghost" style="width:100%;">Continue</button>
+        </form>
+        <form id="forgotStep2Form" hidden>
+          <div class="field"><label id="fpQuestionLabel">Security Question</label><div class="auth-question" id="fpQuestionText"></div></div>
+          <div class="field"><label for="fpAnswer">Your Answer</label><input type="text" id="fpAnswer" required></div>
+          <div class="field"><label for="fpNewPassword">New Password</label><input type="password" id="fpNewPassword" autocomplete="new-password" required minlength="6"></div>
+          <div class="field"><label for="fpNewPassword2">Confirm New Password</label><input type="password" id="fpNewPassword2" autocomplete="new-password" required minlength="6"></div>
+          <div class="auth-error" id="forgotStep2Error"></div>
+          <button type="submit" class="btn-primary" style="width:100%;">Reset Password</button>
+        </form>
+        <div class="auth-links">
+          <button type="button" id="goLoginFromForgot">← Back to log in</button>
+          <button type="button" id="resetAccountLink" class="danger-link">Can't answer it? Reset admin account</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Dashboard content (shown once logged in) ---- -->
+    <div id="admin-dashboard" hidden>
+      <div class="doc-title" style="display:flex; align-items:flex-end; justify-content:space-between; text-align:left;">
+        <div>
+          <span class="eyebrow">Internal Use Only</span>
+          <h2>Admin Dashboard</h2>
+        </div>
+        <div class="live-clock" id="liveClock">
+          <div class="live-clock-date" id="liveClockDate">—</div>
+          <div class="live-clock-time" id="liveClockTime">—</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 20v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 5 18.5V20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9.5" cy="8" r="3" stroke="currentColor" stroke-width="2"/><path d="M15 8.5a2.5 2.5 0 1 0 0-5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M17.5 20v-1.5a3.4 3.4 0 0 0-2-3.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="stat-label">All Visit</div>
+          </div>
+          <div class="stat-value" id="statTotal">0</div>
+          <div class="stat-sub">all time</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="4" width="12" height="16" rx="2" stroke="currentColor" stroke-width="2"/><path d="M9 4V3.5A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5V4" stroke="currentColor" stroke-width="2"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-label">Average Compliance</div>
+          </div>
+          <div class="stat-value" id="statAvg">—</div>
+          <div class="stat-sub">across all visits</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon purple">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="stat-label">Fully Compliant Visits</div>
+          </div>
+          <div class="stat-value ok" id="statFully">0</div>
+          <div class="stat-sub" id="statFullyPct">0% of total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon orange">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.5L21 19H3L12 3.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="16.5" r="0.9" fill="currentColor"/></svg>
+            </div>
+            <div class="stat-label">Needs Attention (&lt;60%)</div>
+          </div>
+          <div class="stat-value bad" id="statBad">0</div>
+          <div class="stat-sub" id="statBadPct">0% of total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-top">
+            <div class="stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2"/><path d="M3 9h18" stroke="currentColor" stroke-width="2"/><path d="M8 2.5v3M16 2.5v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div class="stat-label">Today's Visit</div>
+          </div>
+          <div class="stat-value" id="statToday">0</div>
+          <div class="stat-sub" id="statTodayDate">—</div>
+        </div>
+      </div>
+
+      <!-- ---- Corrective Action card (Internal Use — filled in by admin) ---- -->
+      <section class="card" id="correctiveCard" hidden>
+        <div class="card-head"><span class="num">9</span><h3>Corrective Action <span style="font-size:11px; color:var(--ink-soft); font-weight:400;">(Internal Use)</span></h3></div>
+        <div class="card-body">
+          <p class="auth-note" id="caRecordLabel" style="margin-bottom:14px;"></p>
+          <input type="hidden" id="caRecordId">
+          <div class="field-grid">
+            <div class="field full">
+              <label>Action Required</label>
+              <div class="choice-row">
+                <label><input type="radio" name="caActionRequired" value="Yes">Yes</label>
+                <label><input type="radio" name="caActionRequired" value="No">No</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="caResponsiblePerson">Responsible Person</label>
+              <input type="text" id="caResponsiblePerson">
+            </div>
+            <div class="field">
+              <label for="caTargetCompletionDate">Target Completion Date</label>
+              <input type="date" id="caTargetCompletionDate">
+            </div>
+            <div class="field full">
+              <label for="caVerificationEffectiveness">Verification of Effectiveness</label>
+              <input type="text" id="caVerificationEffectiveness">
+            </div>
+          </div>
+          <div class="auth-error" id="caError"></div>
+          <div class="actions">
+            <button type="button" class="btn-ghost" id="caCancelBtn">Cancel</button>
+            <button type="button" class="btn-primary" id="caSaveBtn">Save Corrective Action</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="admin-panel">
+      <div class="admin-toolbar">
+        <div>
+          <span class="eyebrow">Saved on this device</span>
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="4" width="14" height="17" rx="2" stroke="currentColor" stroke-width="2"/><rect x="9" y="2.5" width="6" height="3" rx="1" fill="currentColor"/><path d="M8.5 12h7M8.5 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            Visit History
+          </h3>
+        </div>
+        <div class="actions" style="padding:0;">
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.3-4.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Search facility or location...">
+          </div>
+          <div class="date-filter" id="dateFilter">
+            <svg class="date-filter-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M3 9.5H21" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M7.5 3V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M16.5 3V6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input type="date" class="date-filter-input" id="filterDateFrom" aria-label="From date">
+            <span class="date-filter-sep">–</span>
+            <input type="date" class="date-filter-input" id="filterDateTo" aria-label="To date">
+            <button type="button" class="date-filter-clear" id="clearDateFilter" title="Clear date filter">✕</button>
+          </div>
+          <button type="button" class="btn-outline" id="clearAllBtn">Clear all</button>
+          <button type="button" class="btn-primary" id="exportBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Export to Excel (.csv)
+          </button>
+        </div>
+      </div>
+      <div class="filter-summary" id="filterSummary" hidden></div>
+
+      <div class="log-table-wrap">
+        <table class="log-table" id="logTable">
+          <thead>
+            <tr><th>Date</th><th>Facility</th><th>Location</th><th>Type</th><th>Role</th><th>Score</th><th>Corrective Action</th><th></th></tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+        <div class="empty-log" id="emptyLog">No visit records saved yet.</div>
+      </div>
+
+      <div class="foot-link">
+        <button type="button" id="logoutLink">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 17l5-5-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Log out
+        </button> &nbsp;·&nbsp;
+        <button type="button" id="goSurveyLink">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M19 12H5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to visitor survey
+        </button>
+      </div>
+      </div>
+
+      <!-- ---- Corrective Action card moved above, next to the stat grid ---- -->
+    </div>
+  </div>
+
+</main>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
